@@ -26,9 +26,8 @@ const Home = () => {
               "Tailwind",
               "JavaScript",
               "Node",
-              "C#",
-              ".NET",
-              "SQL",
+              "TypeScript",
+              "ReactNative",
             ]}
           />
         </h2>

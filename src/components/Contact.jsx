@@ -2,47 +2,63 @@ import React from "react";
 
 const Contact = () => {
   return (
-    <div
-      name="contact"
-      className="w-full bg-[#0a192f] flex justify-center items-center p-4"
+    <section
+      id="contact"
+      className="scroll-mt-20 w-full bg-[#0a192f] px-4 py-24"
     >
       <form
         method="POST"
         action="https://getform.io/f/f527abde-ca6c-4bb3-ae1c-829e33d7cd7c"
-        className="flex flex-col max-w-[600px] w-full"
+        className="mx-auto flex w-full max-w-[600px] flex-col"
       >
         <div className="pb-2">
-          <p className="text-4xl font-bold inline border-b-4 border-teal-400 text-gray-300">
+          <h2 className="inline-block border-b-4 border-teal-400 text-4xl font-bold text-gray-300">
             Contact
-          </p>
-          <p className="text-gray-300 py-4">
-            // Submit the form below or shoot me an email -
-            sasapotezica@proton.me
+          </h2>
+          <p className="py-4 text-gray-300">
+            Send a message using the form, or email me at{" "}
+            <a
+              href="mailto:sasapotezica@proton.me"
+              className="text-teal-300 underline underline-offset-4"
+            >
+              sasapotezica@proton.me
+            </a>
           </p>
         </div>
+        <label htmlFor="contact-name" className="mb-2 text-gray-200">
+          Name
+        </label>
         <input
-          className="bg-[#ccd6f6] p-2"
+          id="contact-name"
+          className="rounded-sm bg-[#ccd6f6] p-3 text-gray-900"
           type="text"
-          placeholder="Name"
           name="name"
         />
+        <label htmlFor="contact-email" className="mb-2 mt-4 text-gray-200">
+          Email
+        </label>
         <input
-          className="my-4 p-2 bg-[#ccd6f6]"
+          id="contact-email"
+          className="rounded-sm bg-[#ccd6f6] p-3 text-gray-900"
           type="email"
-          placeholder="Email"
           name="email"
         />
+        <label htmlFor="contact-message" className="mb-2 mt-4 text-gray-200">
+          Message
+        </label>
         <textarea
-          className="bg-[#ccd6f6] p-2"
+          id="contact-message"
+          className="min-h-40 resize-y rounded-sm bg-[#ccd6f6] p-3 text-gray-900"
           name="message"
-          rows="10"
-          placeholder="Message"
-        ></textarea>
-        <button className="text-white border-2 hover:bg-teal-700 hover:border-teal-700 px-4 py-3 mt-8 mx-auto flex items-center">
+        />
+        <button
+          type="submit"
+          className="mx-auto mt-8 flex items-center border-2 border-gray-300 px-5 py-3 text-white transition-colors hover:border-teal-700 hover:bg-teal-700"
+        >
           Let's Collaborate
         </button>
       </form>
-    </div>
+    </section>
   );
 };
 

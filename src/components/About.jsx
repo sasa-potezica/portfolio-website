@@ -1,56 +1,27 @@
-import React, { useEffect, useState } from "react";
-
 const About = () => {
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
   return (
-    <div
-      name="about"
-      className="w-full h-screen bg-[#0a192f] text-gray-300 md:-mb-[130px]"
+    <section
+      id="about"
+      className="scroll-mt-20 w-full bg-[#0a192f] py-24 text-gray-300"
     >
-      <div className="flex flex-col justify-center items-center w-full h-full">
-        {!isMobile && (
-          <p className="text-4xl font-bold inline border-b-4 border-teal-400">
-            About
+      <div className="mx-auto w-full max-w-[1000px] px-4">
+        <h2 className="mb-10 inline-block border-b-4 border-teal-400 text-4xl font-bold">
+          About
+        </h2>
+        <div className="grid gap-8 md:grid-cols-2">
+          <p className="text-2xl font-bold leading-snug sm:text-3xl md:text-right">
+            Hi, I'm Saša, nice to meet you. Please take a look around.
           </p>
-        )}
-        <div className="max-w-[1000px] w-full grid grid-cols-2 gap-8">
-          <div className="sm:text-right pb-8 pl-4 md:justify-center">
-            {isMobile && (
-              <p className="text-4xl font-bold inline border-b-4 border-teal-400">
-                About
-              </p>
-            )}
-          </div>
-          <div></div>
-        </div>
-        <div className="max-w-[1000px] w-full grid sm:grid-cols-2 gap-8 px-4">
-          <div className="sm:text-right text-4xl font-bold">
-            <p>Hi, I'm Saša, nice to meet you. Please take a look around.</p>
-          </div>
-          <div>
-            <p>
-              I am passionate about building excellent software that improves
-              the lives of those around me. I specialize in creating software
-              for clients ranging from individual and small-businesses all the
-              way to large enterprise corporations. What would you do if you had
-              a software expert available at your fingertips.
-            </p>
-          </div>
+          <p className="leading-relaxed text-gray-300">
+            I am passionate about building excellent software that improves the
+            lives of those around me. I specialize in creating software for
+            clients ranging from individual and small-businesses all the way to
+            large enterprise corporations. What would you do if you had a
+            software expert available at your fingertips.
+          </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

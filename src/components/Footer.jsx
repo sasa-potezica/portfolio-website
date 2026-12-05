@@ -1,36 +1,33 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 function Footer() {
-  const [currentYear, setCurrentYear] = useState(new Date().getFullYear());
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+  const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="w-full h-[50px] bg-[#0a192f] flex justify-center items-center p-4">
-      <div className="flex mt-2">
+    <footer className="flex min-h-16 w-full flex-wrap items-center justify-center gap-6 bg-[#0a192f] px-4 py-4">
+      <nav aria-label="Footer social links" className="flex items-center gap-6">
         <a
           rel="noreferrer"
           target="_blank"
-          className="flex justify-between items-center w-full text-gray-300"
+          className="text-gray-300 transition-colors hover:text-teal-300"
           href="https://www.linkedin.com/in/sasa-potezica-539727298"
+          aria-label="LinkedIn profile"
         >
-          <FaLinkedin size={30} />
+          <FaLinkedin size={24} aria-hidden="true" />
         </a>
         <a
           rel="noreferrer"
           target="_blank"
-          className="flex justify-between items-center w-full text-gray-300 ml-8"
+          className="text-gray-300 transition-colors hover:text-teal-300"
           href="https://github.com/sasa-potezica"
+          aria-label="GitHub profile"
         >
-          <FaGithub size={30} />
+          <FaGithub size={24} aria-hidden="true" />
         </a>
-      </div>
-      <p className="text-gray-300 ml-8 mt-2">
-        {" "}
-        Sasa Potezica &copy; {currentYear}
+      </nav>
+      <p className="text-center text-sm text-gray-300">
+        Saša Potežica &copy; {currentYear}
       </p>
     </footer>
   );

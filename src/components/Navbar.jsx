@@ -3,125 +3,122 @@ import { FaBars, FaTimes, FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import { BsFillPersonLinesFill } from "react-icons/bs";
 import Logo from "../assets/logo.png";
-import { Link } from "react-scroll";
+
+const navItems = [
+  ["home", "Home"],
+  ["about", "About"],
+  ["skills", "Skills"],
+  ["work", "Work"],
+  ["contact", "Contact"],
+];
 
 const Navbar = () => {
   const [nav, setNav] = useState(false);
   const handleClick = () => setNav(!nav);
 
   return (
-    <div className="fixed w-full h-[80px] flex justify-between items-center px-4 bg-[#0a192f] text-gray-300 z-10">
-      <div>
-        <img src={Logo} alt="Logo" style={{ width: "80px" }} />
-      </div>
-      <ul className="hidden md:flex">
-        <li>
-          <Link to="home" smooth={true} duration={500}>
-            Home
-          </Link>
-        </li>
-        <li>
-          <Link to="about" smooth={true} duration={500}>
-            About
-          </Link>
-        </li>
-        <li>
-          <Link to="skills" smooth={true} duration={500}>
-            Skills
-          </Link>
-        </li>
-        <li>
-          <Link to="work" smooth={true} duration={500}>
-            Work
-          </Link>
-        </li>
-        <li>
-          <Link to="contact" smooth={true} duration={500}>
-            Contact
-          </Link>
-        </li>
-      </ul>
-      <div onClick={handleClick} className="md:hidden z-10">
-        {!nav ? <FaBars /> : <FaTimes />}
-      </div>
-      <ul
-        className={
-          !nav
-            ? "hidden"
-            : "absolute top-0 left-0 w-full h-screen bg-[#0a192f] flex flex-col justify-center items-center z-10"
-        }
+    <header className="fixed left-0 top-0 z-50 flex h-20 w-full items-center justify-between bg-[#0a192f] px-4 text-gray-300">
+      <a
+        href="#home"
+        aria-label="Saša Potežica home"
+        className="flex items-center"
       >
-        <li className="py-6 text-4xl">
-          <Link onClick={handleClick} to="home" smooth={true} duration={500}>
-            Home
-          </Link>
-        </li>
-        <li className="py-6 text-4xl">
-          <Link onClick={handleClick} to="about" smooth={true} duration={500}>
-            About
-          </Link>
-        </li>
-        <li className="py-6 text-4xl">
-          <Link onClick={handleClick} to="skills" smooth={true} duration={500}>
-            Skills
-          </Link>
-        </li>
-        <li className="py-6 text-4xl">
-          <Link onClick={handleClick} to="work" smooth={true} duration={500}>
-            Work
-          </Link>
-        </li>
-        <li className="py-6 text-4xl">
-          <Link onClick={handleClick} to="contact" smooth={true} duration={500}>
-            Contact
-          </Link>
-        </li>
-      </ul>
-      <div className="hidden lg:flex fixed flex-col top-[35%] left-0">
+        <img src={Logo} alt="" className="w-20" />
+      </a>
+
+      <nav aria-label="Main navigation" className="hidden md:block">
+        <ul className="flex items-center">
+          {navItems.map(([target, label]) => (
+            <li key={target} className="px-3">
+              <a
+                href={`#${target}`}
+                className="cursor-pointer transition-colors hover:text-teal-400"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        onClick={handleClick}
+        className="z-50 rounded p-2 text-2xl md:hidden"
+        aria-label={nav ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={nav}
+        aria-controls="mobile-navigation"
+      >
+        {nav ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+      </button>
+
+      <nav
+        id="mobile-navigation"
+        aria-label="Mobile navigation"
+        className={`${nav ? "fixed inset-x-0 bottom-0 top-20 z-40 flex flex-col items-center justify-center bg-[#0a192f]" : "hidden"} md:hidden`}
+      >
+        <ul className="flex flex-col items-center">
+          {navItems.map(([target, label]) => (
+            <li key={target} className="px-4 py-5 text-3xl">
+              <a
+                onClick={handleClick}
+                href={`#${target}`}
+                className="cursor-pointer"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <aside aria-label="Social links" className="fixed left-0 top-[35%] hidden lg:flex">
         <ul>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-blue-600">
+          <li className="ml-[-100px] flex h-[60px] w-[160px] items-center justify-between bg-blue-600 px-0 transition-all duration-300 hover:ml-[-10px]">
             <a
               target="_blank"
               rel="noopener noreferrer"
               className="flex justify-between items-center w-full text-gray-300"
               href="https://www.linkedin.com/in/sasa-potezica-539727298"
+              aria-label="LinkedIn profile"
             >
               Linkedin <FaLinkedin size={30} />
             </a>
           </li>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#333333]">
+          <li className="ml-[-100px] flex h-[60px] w-[160px] items-center justify-between bg-[#333333] px-0 transition-all duration-300 hover:ml-[-10px]">
             <a
               target="_blank"
               rel="noopener noreferrer"
               className="flex justify-between items-center w-full text-gray-300"
               href="https://github.com/sasa-potezica"
+              aria-label="GitHub profile"
             >
               Github <FaGithub size={30} />
             </a>
           </li>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#26A69A]">
+          <li className="ml-[-100px] flex h-[60px] w-[160px] items-center justify-between bg-[#26A69A] px-0 transition-all duration-300 hover:ml-[-10px]">
             <a
-              target="_blank"
-              rel="noopener noreferrer"
               className="flex justify-between items-center w-full text-gray-300"
               href="mailto:sasapotezica@proton.me"
+              aria-label="Email Saša Potežica"
             >
               Email <HiOutlineMail size={30} />
             </a>
           </li>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#565f69]">
+          <li className="ml-[-100px] flex h-[60px] w-[160px] items-center justify-between bg-[#565f69] px-0 transition-all duration-300 hover:ml-[-10px]">
             <a
+              className="flex justify-between items-center w-full text-gray-300"
+              href={`${process.env.PUBLIC_URL}/Resume.pdf`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex justify-between items-center w-full text-gray-300"
-              href="/Resume.pdf"
+              aria-label="Open resume"
             >
               Resume <BsFillPersonLinesFill size={30} />
             </a>
           </li>
         </ul>
-      </div>
-    </div>
+      </aside>
+    </header>
   );
 };
 

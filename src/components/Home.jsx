@@ -1,23 +1,22 @@
 import React from "react";
 import { HiArrowNarrowRight } from "react-icons/hi";
-import { Link } from "react-scroll";
 import Typewriter from "./Typewriter";
 
 const Home = () => {
   return (
-    <div
-      name="home"
-      className="w-full h-screen bg-[#0a192f] -mb-[150px] md:-mb-[240px]"
+    <section
+      id="home"
+      className="scroll-mt-20 flex min-h-screen w-full items-center bg-[#0a192f] text-gray-300"
     >
-      <div className="max-w-[1000px] mx-auto pl-4 pr-8 flex flex-col justify-center h-full">
+      <div className="mx-auto w-full max-w-[1000px] px-4 pb-16 pt-28">
         <p className="text-teal-400">Hi, my name is</p>
-        <h1 className="text-4xl sm:text-7xl font-bold text-[#ccd6f6]">
+        <h1 className="mt-2 break-words text-4xl font-bold leading-tight text-[#ccd6f6] sm:text-7xl">
           Saša Potežica
         </h1>
-        <h2 className="text-4xl sm:text-7xl font-bold text-[#8892b0]">
+        <h2 className="break-words text-3xl font-bold leading-tight text-[#8892b0] sm:text-6xl">
           I'm a Software Engineer
         </h2>
-        <h2 className="text-2xl lg:text-5xl text-gray-400 mt-4">
+        <p className="mt-4 text-2xl text-gray-400 sm:text-3xl">
           I use{" "}
           <Typewriter
             speed={100}
@@ -30,29 +29,31 @@ const Home = () => {
               "ReactNative",
             ]}
           />
-        </h2>
-        <p className="text-[#8892b0] pt-4 pb-4 max-w-[700px]">
+        </p>
+        <p className="max-w-[700px] pb-4 pt-5 leading-relaxed text-[#8892b0]">
           I'm a software engineer specializing in building and designing
           exceptional digital experiences. Currently, I'm focused on building
           responsive MERN-stack web applications.
         </p>
-        <div className="flex items-center flex-row">
-          <Link to="work" smooth={true} duration={500}>
-            <button className="text-white mr-8 md:mr-0 group border-2 px-4 py-2 md:px-6 md:py-3.5 my-2 flex items-center hover:bg-teal-700 hover:border-teal-700">
-              View Work
-              <span className="group-hover:rotate-90 duration-300">
-                <HiArrowNarrowRight className="ml-3" />
-              </span>
-            </button>
-          </Link>
-          <a target="_blank" href="/Resume.pdf">
-            <button className="text-white w-[140px] justify-center group border-2 px-2 py-1.5 md:px-6 md:py-3 my-2 flex items-center hover:bg-teal-700 hover:border-teal-700 sm:ml-8">
-              Resume
-            </button>
+        <div className="flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href="#work"
+            className="group my-2 inline-flex items-center border-2 border-gray-300 px-5 py-3 text-white transition-colors hover:border-teal-700 hover:bg-teal-700"
+          >
+            View Work
+            <HiArrowNarrowRight className="ml-3 transition-transform duration-300 group-hover:translate-x-1" />
+          </a>
+          <a
+            href={`${process.env.PUBLIC_URL}/Resume.pdf`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="my-2 inline-flex w-[140px] items-center justify-center border-2 border-gray-300 px-5 py-3 text-white transition-colors hover:border-teal-700 hover:bg-teal-700"
+          >
+            Resume
           </a>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -61,48 +61,48 @@ const Work = () => {
   return (
     <section
       id="work"
-      className="scroll-mt-20 w-full bg-[#0a192f] py-24 text-gray-300"
+      className="scroll-mt-20 w-full bg-[#0a192f] text-gray-300"
     >
-      <div className="mx-auto flex w-full max-w-[1000px] flex-col justify-center px-4">
+      <div className="mx-auto flex min-h-screen w-full max-w-[1000px] flex-col justify-center px-4 py-20">
         <div className="mb-8">
           <h2 className="inline-block border-b-4 border-teal-400 text-4xl font-bold text-gray-300">
             Work
           </h2>
-          <p className="py-6">A selection of recent projects.</p>
+          <p className="py-6">{"// Check out some of my recent work"}</p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3">
           {projects.map((project) => (
             <article
               key={project.name}
               style={{
-                backgroundImage: `linear-gradient(to top, rgba(10, 25, 47, 0.98), rgba(10, 25, 47, 0.18)), url(${project.image})`,
+                backgroundImage: `url(${project.image})`,
               }}
-              className="flex min-h-[320px] items-end overflow-hidden rounded-md bg-cover bg-center shadow-lg shadow-[#040c16] transition-transform duration-300 hover:-translate-y-1"
+              className="group relative flex h-[250px] items-center justify-center overflow-hidden rounded-md bg-cover bg-center text-center shadow-lg shadow-[#040c16] transition duration-700 ease-in-out hover:scale-105 focus-within:scale-105"
             >
-              <div className="w-full p-5">
-                <h3 className="text-2xl font-bold tracking-wide text-white">
+              <div className="project-card-overlay absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-r from-blue-400/80 to-indigo-500/80 p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100">
+                <h3 className="text-2xl font-bold tracking-wider text-white">
                   {project.name}
                 </h3>
-                <p className="mt-2 min-h-[3rem] text-sm leading-relaxed text-gray-200">
+                <p className="mt-2 text-sm text-white">
                   {project.description}
                 </p>
-                <div className="mt-5 flex flex-wrap gap-3">
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
                   <a
                     target="_blank"
                     rel="noopener noreferrer"
                     href={project.demo}
-                    className="rounded-md bg-white px-4 py-2 font-semibold text-gray-800 transition-colors hover:bg-teal-300"
+                    className="rounded-lg bg-white px-4 py-3 font-bold text-gray-700 transition-colors hover:bg-teal-300"
                   >
-                    Live demo
+                    Demo
                   </a>
                   <a
                     target="_blank"
                     rel="noopener noreferrer"
                     href={project.code}
-                    className="rounded-md border border-white px-4 py-2 font-semibold text-white transition-colors hover:bg-white hover:text-gray-800"
+                    className="rounded-lg bg-white px-4 py-3 font-bold text-gray-700 transition-colors hover:bg-teal-300"
                   >
-                    Source code
+                    Code
                   </a>
                 </div>
               </div>
